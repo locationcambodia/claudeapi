@@ -1,0 +1,27 @@
+{
+  "name": "claudeapi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Single-entry multi-LLM fan-out API with shared memory. No Docker. Runs in-memory by default.",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @claudeapi/api",
+    "start": "npm run start -w @claudeapi/api",
+    "smoke": "npm run smoke -w @claudeapi/api",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx scripts/seed.ts",
+    "db:push": "npm run db:push -w @claudeapi/store"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/node": "^22.5.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.2"
+  }
+}
